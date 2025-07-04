@@ -1,6 +1,11 @@
-import { View, TextInput, StyleSheet, Alert } from 'react-native'
+import { View, TextInput, StyleSheet, Alert, Text } from 'react-native'
 import { useState } from 'react';
-import PrimaryButton from '../components/PrimaryButton';
+import PrimaryButton from '../components/ui/PrimaryButton';
+import Colors from '../constants/Colors';
+import Title from '../components/ui/Title';
+import Card from '../components/ui/Card';
+import InstructionsText from '../components/ui/InstructionsText'
+
 
 function StartGameScreen({onPickedNumber}) {
     const [enteredNumber, setEnteredNumber] = useState('');
@@ -22,7 +27,10 @@ function StartGameScreen({onPickedNumber}) {
         onPickedNumber(chosenNumber);
     }
     return (
-        <View style={styles.inputContainer}>
+        <View style={styles.roootContainer}> 
+            <Title >Guess My Number</Title>
+        <Card>
+            <InstructionsText>Enter Number</InstructionsText>
             <TextInput style={styles.numberInput} maxLength={2} keyboardType='number-pad' onChangeText={numberInputHandler} value={enteredNumber} />
             <View style={styles.buttonsContainer}>
                 <View style={styles.buttonContainer}>
@@ -32,6 +40,7 @@ function StartGameScreen({onPickedNumber}) {
                     <PrimaryButton onPress={confirmInputHanlder}>Confirm</PrimaryButton>
                 </View>
             </View>
+        </Card>
         </View>
     );
 }
@@ -39,36 +48,27 @@ function StartGameScreen({onPickedNumber}) {
 export default StartGameScreen;
 
 const styles = StyleSheet.create({
-    inputContainer: {
-        marginTop: 100,
-        padding: 16,
-        backgroundColor: '#3b021f',
-        marginHorizontal: 24,
-        borderRadius: 8,
-        elevation: 4,
-        shadowColor: 'black',
-        shadowOffset: { width: 0, height: 2 },
-        shadowRadius: 6,
-        shadowOpacity: 0.25,
-        justifyContent: 'center',
-        alignItems: 'center'
+    roootContainer:{
+        flex: 1,
+        marginTop: 100
+
     },
     numberInput: {
         height: 50,
         width: 50,
         fontSize: 32,
-        borderBottomColor: '#ddb52f',
+        borderBottomColor: Colors.accent500,
         borderBottomWidth: 2,
-        color: '#ddb52f',
+        color: Colors.accent500,
         marginVertical: 8,
         fontWeight: 'bold',
-        textAlign: 'center',
+        textAlign: 'center'
     },
     buttonsContainer: {
         flexDirection: 'row',
-        justifyContent: 'center',
+        justifyContent: 'center'
     },
     buttonContainer: {
-        flex: 1,
+        flex: 1
     }
 });
