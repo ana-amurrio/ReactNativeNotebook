@@ -11,6 +11,7 @@ import AppLoading from 'expo-app-loading';
 export default function App() {
   const [userNumber, setUserNumber] = useState();
   const [gameIsOver, setGameIsOver] = useState(true);
+  const [rounds, setRounds] = useState(0);
 
   const [fontLoaded] = useFonts({
     'open-sans': require('./assets/fonts/OpenSans-Regular.ttf'),
@@ -25,15 +26,21 @@ export default function App() {
     setUserNumber(pickedNumber);
     setGameIsOver(false);
   }
-  function gameOverHandler(){
+  function gameOverHandler(num){
     setGameIsOver(true);
+    setRounds(num);
   }
+  function startNewGameHandler(){
+    setUserNumber(null);
+    setRounds(0);
+  }
+
   let screen = <StartGameScreen onPickedNumber={pickedNumberHandler}/>
   if (userNumber){
     screen = <GameScreen userNum={userNumber} onGameOver={gameOverHandler}/>
   }
   if (gameIsOver && userNumber){
-    screen = <GameOverScreen />
+    screen = <GameOverScreen roundsNumber = {rounds} userNumber = {userNumber} onStartNewGame = {startNewGameHandler}/>
   }
 
   return (

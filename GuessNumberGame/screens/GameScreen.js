@@ -1,12 +1,13 @@
 import React, { useEffect } from 'react';
 import { useState } from 'react';
-import { Alert, Text, View, StyleSheet } from 'react-native';
+import { Alert, Text, View, StyleSheet, FlatList } from 'react-native';
 import Title from '../components/ui/Title';
 import NumberContainer from '../components/game/NumberContainer';
 import PrimaryButton from '../components/ui/PrimaryButton';
 import Card from '../components/ui/Card';
 import InstructionsText from '../components/ui/InstructionsText'
 import { Ionicons } from '@expo/vector-icons';
+import GuessLogItem from '../components/game/GuessLogItem';
 
 
 
@@ -29,9 +30,12 @@ function GameScreen({ userNum, onGameOver }) {
 
     const initialGuess = generateRandomBtw(1, 100, userNum);
     const [currentGuess, setCurrentGuess] = useState(initialGuess);
+    const [guessRecords, setGuessRecords] = useState([initialGuess])
     useEffect(() => {
         if (currentGuess === userNum) {
-            onGameOver();
+            minBoundry = 1;
+            maxBoundry = 100;
+            onGameOver(guessRecords.length);
         }
     }, [currentGuess, userNum, onGameOver]) //if dependencies change, check if gameOver
 
@@ -48,10 +52,11 @@ function GameScreen({ userNum, onGameOver }) {
         }
         const newRndnum = generateRandomBtw(minBoundry, maxBoundry, currentGuess);
         setCurrentGuess(newRndnum);
+        setGuessRecords(prevRecords => [newRndnum, ...prevRecords]);
     }
-
+    const guessLen = guessRecords.length;
     return (
-        <View >
+        <View style={styles.screen}>
             <Title>Opponent's Guess</Title>
             <NumberContainer>{currentGuess}</NumberContainer>
             <Card>
@@ -59,28 +64,39 @@ function GameScreen({ userNum, onGameOver }) {
                 <View style={styles.buttonsContainer}>
                     <View style={styles.buttonContainer}>
                         <PrimaryButton onPress={() => nextGuessHandler('lower')}>
-                             <Ionicons name='remove' size={24} color='white' />
+                            <Ionicons name='remove' size={24} color='white' />
                         </PrimaryButton>
                     </View>
-                    <View style={styles.buttonContainer}> 
+                    <View style={styles.buttonContainer}>
                         <PrimaryButton onPress={() => nextGuessHandler('greater')}>
                             <Ionicons name='add' size={24} color='white' />
                         </PrimaryButton>
                     </View>
                 </View>
             </Card>
+            <View style={styles.listContainer}>
+                <FlatList data={guessRecords} renderItem={(itemData) => <GuessLogItem roundNumber={guessLen - itemData.index} guess={itemData.item} />} keyExtractor={(item) => item} />
+            </View>
         </View>
+
     );
 }
 
 export default GameScreen;
 
 const styles = StyleSheet.create({
+    screen:{
+        flex: 1
+    },
     buttonsContainer: {
         flexDirection: 'row',
         justifyContent: 'center'
     },
     buttonContainer: {
         flex: 1
+    },
+    listContainer: {
+        flex: 1,
+        padding: 16,
     }
 })
