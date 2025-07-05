@@ -1,4 +1,4 @@
-import { View, TextInput, StyleSheet, Alert, Text } from 'react-native'
+import { View, TextInput, StyleSheet, Alert, useWindowDimensions } from 'react-native'
 import { useState } from 'react';
 import PrimaryButton from '../components/ui/PrimaryButton';
 import Colors from '../constants/Colors';
@@ -9,6 +9,7 @@ import InstructionsText from '../components/ui/InstructionsText'
 
 function StartGameScreen({onPickedNumber}) {
     const [enteredNumber, setEnteredNumber] = useState('');
+    const {width, height} = useWindowDimensions('');
 
     function numberInputHandler(enteredText) {
         setEnteredNumber(enteredText)
@@ -26,8 +27,9 @@ function StartGameScreen({onPickedNumber}) {
 
         onPickedNumber(chosenNumber);
     }
+    const marginTopDistance = height < 380 ? 30: 100
     return (
-        <View style={styles.roootContainer}> 
+        <View style={[styles.roootContainer, {marginTop: marginTopDistance}]}> 
             <Title >Guess My Number</Title>
         <Card>
             <InstructionsText>Enter Number</InstructionsText>
@@ -47,10 +49,13 @@ function StartGameScreen({onPickedNumber}) {
 
 export default StartGameScreen;
 
+
+
 const styles = StyleSheet.create({
     roootContainer:{
         flex: 1,
-        marginTop: 100
+        // marginTop: deviceHeight < 400 ? 30: 100,
+        alignItems: 'center'
 
     },
     numberInput: {

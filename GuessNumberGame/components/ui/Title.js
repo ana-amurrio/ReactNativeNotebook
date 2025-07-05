@@ -11,5 +11,7 @@ const styles = StyleSheet.create({
         fontFamily: 'open-sans-bold',
         color: 'white',
         textAlign: 'center',
+        maxWidth: '80%',
+        width: 300
     }
 })
