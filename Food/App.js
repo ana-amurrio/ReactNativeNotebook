@@ -5,6 +5,7 @@ import * as SystemUI from 'expo-system-ui';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import MealsOverview from './screens/MealsOverview';
+import MealDetailsScreen from './screens/MealDetailsScreen';
 
 export default function App() {
   SystemUI.setBackgroundColorAsync("#24180f");
@@ -23,6 +24,7 @@ export default function App() {
 
           <Stack.Screen name='MealsCategories' component={CategoriesScreen} options={{ title: 'All Categories' }} />
           <Stack.Screen name='MealsOverview' component={MealsOverview} />
+          <Stack.Screen name='MealDetails' component={MealDetailsScreen} />
         </Stack.Navigator>
       </NavigationContainer>
     </>
