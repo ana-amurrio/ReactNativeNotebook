@@ -23,7 +23,8 @@ function MealsOverview({ route, navigation }) {
             imageUrl: itemData.item.imageUrl,
             duration: itemData.item.duration,
             complexity: itemData.item.complexity,
-            affordability: itemData.item.affordability
+            affordability: itemData.item.affordability,
+            id: itemData.item.id
         }
         return <MealItem {...mealItemsProps} />
     }
