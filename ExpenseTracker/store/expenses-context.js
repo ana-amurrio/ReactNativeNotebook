@@ -33,9 +33,9 @@ const DUMMY_EXPENSES = [
 ];
 export const ExpensesContext = createContext({
     expenses: [],
-    addExpenses: ({ description, amount, date }) => { },
-    deleteExpenses: ({ id }) => { },
-    updateExpenses: ({ id, description, amount, date }) => { }
+    addExpense: ({ description, amount, date }) => {},
+    deleteExpense: ({ id }) => {},
+    updateExpense: ({ id, description, amount, date }) => {}
 });
 
 function expenseReducer(state, action) {
