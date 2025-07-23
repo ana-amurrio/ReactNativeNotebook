@@ -1,7 +1,6 @@
 import React from 'react';
 import { Text, View, StyleSheet } from 'react-native';
 function ExpensesSummary({ expenses, period }) {
-    console.log("mesi "+expenses.description)
     const sum = expenses.reduce((sum, curr) => sum + curr.amount, 0);
     return (
         <View style={styles.container}>
