@@ -1,6 +1,6 @@
 import { View } from "react-native";
 import Input from "./Input";
-import { TextInput, StyleSheet, Text } from "react-native";
+import { StyleSheet, Text } from "react-native";
 import { useState } from "react";
 import Button from "../UI/Button";
 
@@ -21,7 +21,6 @@ function ExpenseForm({ submitButtonLabel, onCancel, onSubmit, defaultVals }) {
     })
 
     function inputChangedHandler(inputIdentifier, enteredValue) {
-        console.log("res " + inputIdentifier, enteredValue)
         setInputs((currInputVal) => {
             //copy everything and update based on key
             return {
@@ -32,6 +31,7 @@ function ExpenseForm({ submitButtonLabel, onCancel, onSubmit, defaultVals }) {
     }
 
     function submitHandler() {
+        //grab data from state
         const expenseData = {
             amount: +inputs.amount.value,
             date: new Date(inputs.date.value),
@@ -44,7 +44,7 @@ function ExpenseForm({ submitButtonLabel, onCancel, onSubmit, defaultVals }) {
         if (!amountIsValid || !dateIsValid || !descriptionIsValid){
             setInputs((curInput) => {
                 return {
-                    //returning same content, simply updated valid state of inputs 
+                    //returning same content, simply updated valid state 
                     amount: {value: curInput.amount.value, isValid: amountIsValid},
                     date: {value: curInput.date.value, isValid: dateIsValid},
                     description: {value: curInput.description.value, isValid: descriptionIsValid}

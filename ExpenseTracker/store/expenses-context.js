@@ -1,49 +1,23 @@
 import { createContext, useReducer } from "react";
-const DUMMY_EXPENSES = [
-  {
-    id: 'e1',
-    description: 'A pair of shoes',
-    amount: 59.99,
-    date: new Date('2021-12-19')
-  },
-  {
-    id: 'e2',
-    description: 'A pair of trousers',
-    amount: 89.29,
-    date: new Date('2022-01-05')
-  },
-  {
-    id: 'e3',
-    description: 'Some bananas',
-    amount: 5.99,
-    date: new Date('2021-12-01')
-  },
-  {
-    id: 'e4',
-    description: 'A book',
-    amount: 14.99,
-    date: new Date('2022-02-19')
-  },
-  {
-    id: 'e5',
-    description: 'Another book',
-    amount: 18.59,
-    date: new Date('2022-02-18')
-  }
-];
+
+//provides the shape of the context
 export const ExpensesContext = createContext({
     expenses: [],
     addExpense: ({ description, amount, date }) => {},
+    setExpenses: (expenses) => {},
     deleteExpense: ({ id }) => {},
     updateExpense: ({ id, description, amount, date }) => {}
 });
 
+//reducer function that returns a new state. updates your app’s state
 function expenseReducer(state, action) {
     switch (action.type) {
         case 'ADD':
             //create id and add it with payload params
-            const id = new Date().toString() + Math.random().toString();
-            return [{...action.payload, id: id}, ...state]
+            return [action.payload, ...state]
+        case 'SET':
+            const inverted = action.payload.reverse()
+            return inverted // replaces the whole state with the new array
         case 'UPDATE':
             const updateableExpenseIndex = state.findIndex((expense) => expense.id === action.payload.id);
             const updateableItem = state[updateableExpenseIndex]
@@ -59,10 +33,13 @@ function expenseReducer(state, action) {
 }
 
 function ExpensesContextProvider({ children }) {
-    const [expenseState, dispatch] = useReducer(expenseReducer, DUMMY_EXPENSES);
+    const [expenseState, dispatch] = useReducer(expenseReducer, []);
 
     function addExpense(expenseData) {
         dispatch({ type: 'ADD', payload: expenseData })
+    }
+    function setExpenses(expenses) {
+        dispatch({type:'SET', payload: expenses})
     }
     function updateExpense(id, expenseData) {
         dispatch({ type: 'UPDATE', payload: { id: id, data: expenseData } })
@@ -71,9 +48,13 @@ function ExpensesContextProvider({ children }) {
         dispatch({ type: 'DELETE', payload: id })
     }
 
+    //defining the vals and functions that will be provided through context to components
     const value = {
+        //state
         expenses: expenseState,
+        //functions that dispatch actions to update the state
         addExpense: addExpense,
+        setExpenses: setExpenses,
         deleteExpense: deleteExpense,
         updateExpense, updateExpense
     }

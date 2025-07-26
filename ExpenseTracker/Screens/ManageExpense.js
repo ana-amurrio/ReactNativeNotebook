@@ -1,9 +1,9 @@
-import { Text, View, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { useContext, useLayoutEffect } from 'react';
 import IconButton from '../components/UI/IconButton';
-import Button from '../components/UI/Button';
 import { ExpensesContext } from '../store/expenses-context';
 import ExpenseForm from '../components/ManageExpense/ExpenseForm';
+import { deleteExpense, storeExpense, updateExpense } from '../util/http';
 function ManageExpense({ route, navigation }) {//auto added as its a component loaded as a screen
     const expensesCtx = useContext(ExpensesContext)
     const editedExpenseId = route.params?.expenseId;
@@ -16,21 +16,26 @@ function ManageExpense({ route, navigation }) {//auto added as its a component l
         });
     }, [navigation, isEditing])
 
-    function deleteExpenseHandler() {
+    async function deleteExpenseHandler() {
+        console.log("editedExpenseId: "+editedExpenseId)
         expensesCtx.deleteExpense(editedExpenseId)
+        await deleteExpense(editedExpenseId)
         navigation.goBack();
     }
     function cancelHandler() {
         navigation.goBack();
     }
 
-    function confirmHanlder(expenseData) {
+    async function confirmHanlder(expenseData) {
         if (isEditing) {
             expensesCtx.updateExpense(editedExpenseId, expenseData)
+            await updateExpense(editedExpenseId, expenseData)
         }
         else {
-            expensesCtx.addExpense(expenseData)
+            const id = await storeExpense(expenseData);
+            expensesCtx.addExpense({...expenseData, id: id});
         }
+        navigation.goBack();
     }
     return (
         <View style={styles.container}>
@@ -41,7 +46,6 @@ function ManageExpense({ route, navigation }) {//auto added as its a component l
                     <IconButton icon={"trash"} color={'#9b095c'} size={36} onPress={deleteExpenseHandler} />
                 </View>
             )}
-
         </View>
     );
 }
