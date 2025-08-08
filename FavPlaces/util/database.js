@@ -60,11 +60,9 @@ export const fetchPlaces = async () => {
     try {
         const db = await getDb();
         const result = await db.getAllAsync(`SELECT * FROM places`);
-        console.log("All placesss:", result);
         const places = result.map(dp =>
             new Place(dp.title, dp.imageUri, { address: dp.address, lat: dp.lat, lng: dp.lng }, dp.id)
         );
-        print("son: ", places)
         return places;
     } catch (error) {
         console.error("Fetch error:", error);
@@ -77,7 +75,6 @@ export const fetchPlaceDetail = async (id) => {
     try {
         const db = await getDb();
         const result = await db.getAllAsync(`SELECT * FROM places WHERE id = ?`, [id]);
-        console.log(result)
         return result[0];
     } catch (error) {
         console.error("Fetch id error:", error);
