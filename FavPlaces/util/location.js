@@ -1,4 +1,4 @@
-API_KEY = "MYKEY"
+API_KEY = "MY_KEY"
 export function getMapPreview(lat, lng) {
     const imagePreviewUrl = `https://maps.googleapis.com/maps/api/staticmap?center=${lat},${lng}&zoom=14&size=600x200&maptype=roadmap&markers=color:blue%7Clabel:S%7C${lat},${lng}&key=${API_KEY}`
     return imagePreviewUrl

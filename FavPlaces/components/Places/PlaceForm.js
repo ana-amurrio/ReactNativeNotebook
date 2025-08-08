@@ -40,7 +40,6 @@ function PlaceForm({onCreatePlace}) {
       <Button onPress={savePlaceHandler}>Add Place</Button>
     </ScrollView>
   );
-
 }
 
 export default PlaceForm;

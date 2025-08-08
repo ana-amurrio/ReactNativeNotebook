@@ -12,10 +12,9 @@ function AllPlaces({ route }) {
         if (isFocused) {
             const loadPlaces = async () => {
                 const res = await fetchPlaces();
-                console.log("bolivia: ", res);
                 setLoadedPlaces(res);
             };
-            res = loadPlaces(); 
+            loadPlaces();
         }
     }, [isFocused])
     return (

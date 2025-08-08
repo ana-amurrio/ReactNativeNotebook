@@ -29,15 +29,12 @@ function LocationPicker({ onPickLocation }) {
     }, [route, isFocused])
 
     useEffect(() => {
-        console.log("inside")
         async function handleLocation(){
             if (pickedLocation){
                 const address = await getAddress(pickedLocation.lat, pickedLocation.lng)
-                console.log("ney: ", address)
             onPickLocation({...pickedLocation, address: address})
             }
         }
-        
         handleLocation();
         //onPickLocation needs to be in the dependency array because it's used inside the effect
     }, [pickedLocation, onPickLocation]) 
