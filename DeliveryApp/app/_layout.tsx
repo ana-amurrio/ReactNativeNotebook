@@ -1,15 +1,16 @@
-import { Stack } from "expo-router";
-import {useFonts} from "expo-font";
-import { SplashScreen } from "expo-router";
-import { Text, View } from "react-native";
+import { useFonts } from "expo-font";
+import { SplashScreen, Stack } from "expo-router";
+import { Text } from "react-native";
 import { useEffect } from "react";
+import { SafeAreaView } from 'react-native-safe-area-context';
 import "./global.css";
+//app/_layout.tsx is the tab bar
 export default function App() {
   const [fontsLoaded, error] = useFonts({
-    "Inter-Regular": require("./assets/fonts/Inter-Regular.ttf"),
-    "Inter-Medium": require("./assets/fonts/Inter-Medium.ttf"),
-    "Inter-SemiBold": require("./assets/fonts/Inter-SemiBold.ttf"),
-    "Inter-Bold": require("./assets/fonts/Inter-Bold.ttf"),
+    "Quicksand-Regular": require("../assets/fonts/Quicksand-Regular.ttf"),
+    "Quicksand-Medium": require("../assets/fonts/Quicksand-Medium.ttf"),
+    "Quicksand-SemiBold": require("../assets/fonts/Quicksand-SemiBold.ttf"),
+    "Quicksand-Bold": require("../assets/fonts/Quicksand-Bold.ttf"),
   });
 
   // if (!fontsLoaded) {
@@ -26,8 +27,6 @@ export default function App() {
   }, [fontsLoaded, error]);
 
   return (
-    <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
-      <Text>hiii</Text>
-    </View>
+    <Stack/>
   );
 }
