@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { SafeAreaView } from 'react-native-safe-area-context';
 import "./global.css";
 import * as Sentry from '@sentry/react-native';
+import useAuthStore from "../store/auth.store";
 
 Sentry.init({
   dsn: 'https://01b5fc16362d709c8b808825a44c5e0b@o4509890845409280.ingest.us.sentry.io/4509890853470208',
@@ -23,6 +24,7 @@ Sentry.init({
 });
 //app/_layout.tsx is the tab bar
 export default Sentry.wrap(function App() {
+  const {isLoading, fetchAuthenticatedUser} = useAuthStore()
   const [fontsLoaded, error] = useFonts({
     "Quicksand-Regular": require("../assets/fonts/Quicksand-Regular.ttf"),
     "Quicksand-Medium": require("../assets/fonts/Quicksand-Medium.ttf"),
@@ -43,10 +45,18 @@ export default Sentry.wrap(function App() {
     }
   }, [fontsLoaded, error]);
 
+  useEffect(() =>{
+    fetchAuthenticatedUser();
+  }, [])
+  if (!fontsLoaded || isLoading){
+    return null
+  }
+
   
   return (
     <Stack>
       <Stack.Screen name="(auth)" options={{ headerShown: false }} />
+      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
     </Stack>
   );
 });
