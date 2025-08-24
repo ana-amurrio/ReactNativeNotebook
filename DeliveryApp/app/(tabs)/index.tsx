@@ -1,4 +1,4 @@
-import { Pressable, Text, TouchableOpacity, View, FlatList } from 'react-native';
+import { Pressable, Text, TouchableOpacity, View, FlatList, Button } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { images, offers } from '../../constants/index';
 import '../global.css';
@@ -6,7 +6,11 @@ import { Fragment } from 'react';
 import { Image } from 'react-native';
 import cn from 'clsx'
 import CartButton from '../../components/CartButton';
+import * as Sentry from '@sentry/react-native'
+import useAuthStore from '../../store/auth.store';
 export default function Index() {
+    const {user} = useAuthStore();
+     
     return (
         <SafeAreaView className='flex-1 bg-white'>
             <FlatList
@@ -47,10 +51,13 @@ export default function Index() {
                                 <Image source={images.arrowDown} className='size-3' resizeMode='contain' />
                             </TouchableOpacity>
                         </View>
-                        <CartButton/>
+                        <CartButton />
                     </View>
                 )}
-                
+                ListFooterComponent={() => (
+                    <Button title='Try!' onPress={() => { Sentry.captureException(new Error('First error')) }} />
+                )}
+
             />
         </SafeAreaView>
     )

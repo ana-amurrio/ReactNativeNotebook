@@ -1,13 +1,18 @@
 import { Dimensions, ImageBackground, KeyboardAvoidingView, Platform, Text, View } from "react-native";
-import { Slot } from "expo-router";
+import { Redirect, Slot } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { ScrollView } from "react-native";
 import { images } from "../../constants";
 import { Image } from "react-native";
 import CustomInput from "../../components/CustomInput";
 import CustomButton from "../../components/CustomButton";
+import useAuthStore from "../../store/auth.store";
 
-function _Layout() {
+function AuthLayout() {
+    const {isAuthenticated} = useAuthStore();
+    if (isAuthenticated){
+        return <Redirect href={"/"}/>
+    }
     //When <Slot /> is inside, it becomes part of the scrollable content  
     return (
         <KeyboardAvoidingView behavior={Platform.OS === "ios" ? 'padding' : 'height'}>
@@ -23,4 +28,4 @@ function _Layout() {
     );
 }
 
-export default _Layout;
+export default AuthLayout;
