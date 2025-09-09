@@ -48,7 +48,7 @@ function TabLayout() {
                 }}
             />
             <Tabs.Screen
-                name="s earch"
+                name="search"
                 options={{
                     title: 'Search',
                     tabBarIcon: ({ focused }) => <TabBarIcon title="Search" icon={images.search} focused={focused} />
