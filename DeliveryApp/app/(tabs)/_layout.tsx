@@ -61,7 +61,6 @@ function TabLayout() {
                     tabBarIcon: ({ focused }) => <TabBarIcon title="Cart" icon={images.bag} focused={focused} />
                 }}
             />
-            
         </Tabs>
     );
 }
